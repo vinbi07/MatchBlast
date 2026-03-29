@@ -59,5 +59,6 @@ describe("MatchBlastScreen", () => {
     });
 
     expect(screen.getByText(/Sector Cleared/)).toBeInTheDocument();
+    expect(screen.getByText(/Rocks earned:/)).toBeInTheDocument();
   });
 });

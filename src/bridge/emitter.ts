@@ -1,16 +1,24 @@
 import type { BridgeEventType, BridgeMetrics, BridgePayload } from './types'
 import { sanitizeNonNegativeInt } from './sanitizers'
 
-const createPayload = (type: BridgeEventType, metrics: BridgeMetrics): BridgePayload => ({
-  type,
-  score: sanitizeNonNegativeInt(metrics.score),
-  level: sanitizeNonNegativeInt(metrics.level),
-  elapsedTimeMs: sanitizeNonNegativeInt(metrics.elapsedTimeMs),
-  mistakes: sanitizeNonNegativeInt(metrics.mistakes),
-  source: 'matchBlast',
-  status: metrics.status,
-  ts: sanitizeNonNegativeInt(Date.now()),
-})
+const calculateRocksFromScore = (score: number): number =>
+  sanitizeNonNegativeInt(Math.floor(score * 0.1))
+
+const createPayload = (type: BridgeEventType, metrics: BridgeMetrics): BridgePayload => {
+  const sanitizedScore = sanitizeNonNegativeInt(metrics.score)
+
+  return {
+    type,
+    score: sanitizedScore,
+    rocks: calculateRocksFromScore(sanitizedScore),
+    level: sanitizeNonNegativeInt(metrics.level),
+    elapsedTimeMs: sanitizeNonNegativeInt(metrics.elapsedTimeMs),
+    mistakes: sanitizeNonNegativeInt(metrics.mistakes),
+    source: 'matchBlast',
+    status: metrics.status,
+    ts: sanitizeNonNegativeInt(Date.now()),
+  }
+}
 
 export const emitBridgeEvent = (type: BridgeEventType, metrics: BridgeMetrics): BridgePayload => {
   const payload = createPayload(type, metrics)

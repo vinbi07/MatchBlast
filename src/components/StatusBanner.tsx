@@ -14,6 +14,7 @@ export const StatusBanner = ({
   onNextLevel,
 }: StatusBannerProps) => {
   const isWon = status === "won";
+  const rocksEarned = Math.floor(Math.max(0, score) * 0.1);
 
   return (
     <section
@@ -24,6 +25,9 @@ export const StatusBanner = ({
         {isWon ? "All pairs synced." : "Mistake limit reached."} Final score:{" "}
         {score}
       </p>
+      {isWon && (
+        <p className="status-banner-reward">Rocks earned: {rocksEarned}</p>
+      )}
       <div className="status-banner-actions">
         {isWon && (
           <button

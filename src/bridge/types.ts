@@ -4,6 +4,7 @@ export type GameStatus = 'playing' | 'won' | 'lost'
 export interface BridgePayload {
   type: BridgeEventType
   score: number
+  rocks: number
   level: number
   elapsedTimeMs: number
   mistakes: number

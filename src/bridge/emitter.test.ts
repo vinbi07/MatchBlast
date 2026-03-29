@@ -14,6 +14,7 @@ describe('emitBridgeEvent', () => {
     })
 
     expect(payload.score).toBe(0)
+    expect(payload.rocks).toBe(0)
     expect(payload.level).toBe(0)
     expect(payload.elapsedTimeMs).toBe(1450)
     expect(payload.mistakes).toBe(0)
@@ -36,5 +37,18 @@ describe('emitBridgeEvent', () => {
 
     expect(parentSpy).toHaveBeenCalledTimes(1)
     expect(parentSpy).toHaveBeenCalledWith(expect.any(String), '*')
+  })
+
+  it('sends rocks as 10% of score', () => {
+    const payload = emitBridgeEvent('scoreUpdate', {
+      score: 987,
+      level: 3,
+      elapsedTimeMs: 2500,
+      mistakes: 2,
+      status: 'playing',
+    })
+
+    expect(payload.score).toBe(987)
+    expect(payload.rocks).toBe(98)
   })
 })

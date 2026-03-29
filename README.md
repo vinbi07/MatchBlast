@@ -59,6 +59,7 @@ The game emits stringified JSON payloads through:
 {
   "type": "scoreUpdate",
   "score": 340,
+  "rocks": 34,
   "level": 2,
   "elapsedTimeMs": 6840,
   "mistakes": 1,
@@ -74,6 +75,7 @@ The game emits stringified JSON payloads through:
 {
   "type": "sessionEnd",
   "score": 680,
+  "rocks": 68,
   "level": 2,
   "elapsedTimeMs": 13220,
   "mistakes": 2,
@@ -88,6 +90,7 @@ Rules:
 - `source` is always `matchBlast`
 - `status` is one of `playing`, `won`, `lost`
 - numeric fields are sanitized to non-negative integers
+- `rocks` is computed as `floor(score * 0.1)`
 - `sessionEnd` is emitted once per completed run
 
 ## Deterministic Score Model

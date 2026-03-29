@@ -263,6 +263,12 @@ select:focus,
   color: var(--text-muted);
 }
 
+.status-banner-reward {
+  color: var(--accent-strong);
+  font-family: var(--font-display);
+  letter-spacing: 0.03em;
+}
+
 .status-banner-win {
   border-color: rgb(78 255 179 / 48%);
 }
