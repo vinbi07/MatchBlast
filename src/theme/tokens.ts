@@ -1,0 +1,40 @@
+export const tokens = {
+  color: {
+    bgBase: '#071228',
+    bgDeep: '#030914',
+    panel: '#0d1d39',
+    panelRaised: '#12264a',
+    panelStroke: '#2a4b7d',
+    textPrimary: '#e9f4ff',
+    textMuted: '#89a9cc',
+    accent: '#43e3ff',
+    accentStrong: '#7ff7ff',
+    success: '#4effb3',
+    danger: '#ff6f91',
+    warning: '#ffd166',
+  },
+  spacing: {
+    xs: '0.25rem',
+    sm: '0.5rem',
+    md: '0.75rem',
+    lg: '1rem',
+    xl: '1.5rem',
+    xxl: '2rem',
+  },
+  radii: {
+    sm: '8px',
+    md: '12px',
+    lg: '18px',
+    round: '999px',
+  },
+  typography: {
+    display: "'Orbitron', 'Segoe UI', sans-serif",
+    body: "'Rajdhani', 'Trebuchet MS', sans-serif",
+    mono: "'Share Tech Mono', 'Consolas', monospace",
+  },
+  motion: {
+    quick: '140ms',
+    medium: '260ms',
+    slow: '420ms',
+  },
+} as const

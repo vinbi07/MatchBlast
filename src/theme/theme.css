@@ -1,0 +1,63 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Rajdhani:wght@400;600;700&family=Share+Tech+Mono&display=swap');
+
+:root {
+  --bg-base: #071228;
+  --bg-deep: #030914;
+  --panel: #0d1d39;
+  --panel-raised: #12264a;
+  --panel-stroke: #2a4b7d;
+  --text-primary: #e9f4ff;
+  --text-muted: #89a9cc;
+  --accent: #43e3ff;
+  --accent-strong: #7ff7ff;
+  --success: #4effb3;
+  --danger: #ff6f91;
+  --warning: #ffd166;
+
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 0.75rem;
+  --space-lg: 1rem;
+  --space-xl: 1.5rem;
+  --space-xxl: 2rem;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+
+  --font-display: 'Orbitron', 'Segoe UI', sans-serif;
+  --font-body: 'Rajdhani', 'Trebuchet MS', sans-serif;
+  --font-mono: 'Share Tech Mono', 'Consolas', monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  background:
+    radial-gradient(1200px 560px at 18% -15%, rgb(67 227 255 / 18%), transparent 60%),
+    radial-gradient(1000px 520px at 88% 5%, rgb(78 255 179 / 12%), transparent 55%),
+    linear-gradient(165deg, #081833 0%, #040c1a 42%, #02060f 100%);
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgb(127 247 255 / 6%) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(127 247 255 / 4%) 1px, transparent 1px);
+  background-size: 36px 36px;
+  mask-image: radial-gradient(circle at center, black 52%, transparent 92%);
+}
+
+button,
+select {
+  font: inherit;
+}
