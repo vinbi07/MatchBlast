@@ -1,3 +1,5 @@
+import { useLocalization } from "../localization/languageStore";
+
 type StatusKind = "won" | "lost";
 
 interface StatusBannerProps {
@@ -13,6 +15,7 @@ export const StatusBanner = ({
   onRestart,
   onNextLevel,
 }: StatusBannerProps) => {
+  const { t } = useLocalization();
   const isWon = status === "won";
   const rocksEarned = Math.floor(Math.max(0, score) * 0.1);
 
@@ -20,13 +23,15 @@ export const StatusBanner = ({
     <section
       className={`status-banner ${isWon ? "status-banner-win" : "status-banner-loss"}`}
     >
-      <h2>{isWon ? "Sector Cleared" : "System Breach"}</h2>
+      <h2>{isWon ? t("statusWonTitle") : t("statusLostTitle")}</h2>
       <p>
-        {isWon ? "All pairs synced." : "Mistake limit reached."} Final score:{" "}
-        {score}
+        {isWon ? t("statusWonMessage") : t("statusLostMessage")}{" "}
+        {t("statusFinalScore")}: {score}
       </p>
       {isWon && (
-        <p className="status-banner-reward">Rocks earned: {rocksEarned}</p>
+        <p className="status-banner-reward">
+          {t("statusRocksEarned")}: {rocksEarned}
+        </p>
       )}
       <div className="status-banner-actions">
         {isWon && (
@@ -35,11 +40,11 @@ export const StatusBanner = ({
             className="btn btn-primary"
             onClick={onNextLevel}
           >
-            Next Level
+            {t("nextLevel")}
           </button>
         )}
         <button type="button" className="btn" onClick={onRestart}>
-          Restart
+          {t("restart")}
         </button>
       </div>
     </section>

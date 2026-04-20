@@ -1,9 +1,13 @@
+import { useLocalization } from "../localization/languageStore";
+
 interface TutorialOverlayProps {
   open: boolean;
   onDismiss: () => void;
 }
 
 export const TutorialOverlay = ({ open, onDismiss }: TutorialOverlayProps) => {
+  const { t } = useLocalization();
+
   if (!open) {
     return null;
   }
@@ -12,19 +16,14 @@ export const TutorialOverlay = ({ open, onDismiss }: TutorialOverlayProps) => {
     <aside
       className="tutorial-overlay"
       role="dialog"
-      aria-label="How to play MatchBlast"
+      aria-label={t("tutorialAriaLabel")}
     >
       <div className="tutorial-card">
-        <h2>Mission Brief</h2>
-        <p>
-          Flip two cards at a time. Matching symbols lock in and score bonus
-          points.
-        </p>
-        <p>
-          Fast decisions boost score. Too many mistakes trigger mission failure.
-        </p>
+        <h2>{t("tutorialTitle")}</h2>
+        <p>{t("tutorialBodyLine1")}</p>
+        <p>{t("tutorialBodyLine2")}</p>
         <button type="button" className="btn btn-primary" onClick={onDismiss}>
-          Engage
+          {t("tutorialEngage")}
         </button>
       </div>
     </aside>

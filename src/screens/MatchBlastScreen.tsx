@@ -21,6 +21,7 @@ import {
 } from "../integration/score";
 import { triggerSoundCue } from "../integration/soundHooks";
 import { TaskBlastBridge } from "../integration/taskBlastBridge";
+import { useLocalization } from "../localization/languageStore";
 
 type MatchBlastStatus = "playing" | "won" | "lost";
 
@@ -28,6 +29,7 @@ const getElapsedMs = (runStartedAt: number): number =>
   Math.max(0, Date.now() - runStartedAt);
 
 export const MatchBlastScreen = () => {
+  const { t } = useLocalization();
   const bridgeRef = useRef(new TaskBlastBridge());
   const [difficulty, setDifficulty] = useState<Difficulty>(DEFAULT_DIFFICULTY);
   const [level, setLevel] = useState(1);
@@ -49,6 +51,18 @@ export const MatchBlastScreen = () => {
 
   const runStartedAtRef = useRef(0);
   const config = DIFFICULTY_CONFIGS[difficulty];
+
+  const getDifficultyLabel = (difficultyKey: Difficulty): string => {
+    if (difficultyKey === "easy") {
+      return t("difficultyEasy");
+    }
+
+    if (difficultyKey === "medium") {
+      return t("difficultyMedium");
+    }
+
+    return t("difficultyHard");
+  };
 
   useEffect(() => {
     runStartedAtRef.current = Date.now();
@@ -264,19 +278,17 @@ export const MatchBlastScreen = () => {
     <main className="matchblast-app">
       <header className="masthead">
         <div>
-          <p className="eyebrow">TaskBlast Arcade</p>
+          <p className="eyebrow">{t("mastheadEyebrow")}</p>
           <h1>MatchBlast</h1>
-          <p className="subtitle">
-            Synchronize control glyphs before system integrity collapses.
-          </p>
+          <p className="subtitle">{t("mastheadSubtitle")}</p>
         </div>
         <div className="controls">
           <label htmlFor="difficulty" className="control-label">
-            Difficulty
+            {t("difficulty")}
           </label>
           <select
             id="difficulty"
-            aria-label="Difficulty"
+            aria-label={t("difficulty")}
             value={difficulty}
             onChange={(event) =>
               handleDifficultyChange(event.target.value as Difficulty)
@@ -284,7 +296,7 @@ export const MatchBlastScreen = () => {
           >
             {DIFFICULTIES.map((item) => (
               <option key={item.key} value={item.key}>
-                {item.label}
+                {getDifficultyLabel(item.key)}
               </option>
             ))}
           </select>
@@ -292,9 +304,9 @@ export const MatchBlastScreen = () => {
             type="button"
             className="btn"
             onClick={handleRestart}
-            aria-label="Restart mission"
+            aria-label={t("restartMissionAria")}
           >
-            Restart
+            {t("restart")}
           </button>
         </div>
       </header>
@@ -308,7 +320,7 @@ export const MatchBlastScreen = () => {
         maxMistakes={config.maxMistakes}
       />
 
-      <section className="gameboard-wrapper" aria-label="MatchBlast board">
+      <section className="gameboard-wrapper" aria-label={t("boardAriaLabel")}>
         <div
           className="gameboard"
           style={{
@@ -328,10 +340,16 @@ export const MatchBlastScreen = () => {
 
       <footer className="status-row">
         <span>
-          Matched: {Math.floor(totalMatched / 2)}/{config.pairCount}
+          {t("statusMatched")}: {Math.floor(totalMatched / 2)}/
+          {config.pairCount}
         </span>
         <span>
-          Status: {status === "playing" ? "In Progress" : status.toUpperCase()}
+          {t("statusLabel")}:{" "}
+          {status === "playing"
+            ? t("statusInProgress")
+            : status === "won"
+              ? t("statusWon")
+              : t("statusLost")}
         </span>
       </footer>
 

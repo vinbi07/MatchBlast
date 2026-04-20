@@ -15,6 +15,7 @@ export const applyThemeTokens = (): void => {
   root.style.setProperty('--success', tokens.color.success)
   root.style.setProperty('--danger', tokens.color.danger)
   root.style.setProperty('--warning', tokens.color.warning)
+  root.style.setProperty('--cb-outline-alpha', '0.30')
 
   root.style.setProperty('--space-xs', tokens.spacing.xs)
   root.style.setProperty('--space-sm', tokens.spacing.sm)

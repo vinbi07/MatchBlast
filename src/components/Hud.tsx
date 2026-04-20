@@ -1,3 +1,5 @@
+import { useLocalization } from "../localization/languageStore";
+
 interface HudProps {
   level: number;
   score: number;
@@ -22,29 +24,33 @@ export const Hud = ({
   mistakes,
   elapsedTimeMs,
   maxMistakes,
-}: HudProps) => (
-  <section className="hud" aria-label="MatchBlast game HUD">
-    <div className="hud-cell">
-      <span className="hud-label">LEVEL</span>
-      <strong className="hud-value">{level}</strong>
-    </div>
-    <div className="hud-cell">
-      <span className="hud-label">SCORE</span>
-      <strong className="hud-value">{score}</strong>
-    </div>
-    <div className="hud-cell">
-      <span className="hud-label">MOVES</span>
-      <strong className="hud-value">{moves}</strong>
-    </div>
-    <div className="hud-cell">
-      <span className="hud-label">MISTAKES</span>
-      <strong className="hud-value">
-        {mistakes}/{maxMistakes}
-      </strong>
-    </div>
-    <div className="hud-cell">
-      <span className="hud-label">TIME</span>
-      <strong className="hud-value">{formatElapsed(elapsedTimeMs)}</strong>
-    </div>
-  </section>
-);
+}: HudProps) => {
+  const { t } = useLocalization();
+
+  return (
+    <section className="hud" aria-label={t("hudAriaLabel")}>
+      <div className="hud-cell">
+        <span className="hud-label">{t("hudLevel")}</span>
+        <strong className="hud-value">{level}</strong>
+      </div>
+      <div className="hud-cell">
+        <span className="hud-label">{t("hudScore")}</span>
+        <strong className="hud-value">{score}</strong>
+      </div>
+      <div className="hud-cell">
+        <span className="hud-label">{t("hudMoves")}</span>
+        <strong className="hud-value">{moves}</strong>
+      </div>
+      <div className="hud-cell">
+        <span className="hud-label">{t("hudMistakes")}</span>
+        <strong className="hud-value">
+          {mistakes}/{maxMistakes}
+        </strong>
+      </div>
+      <div className="hud-cell">
+        <span className="hud-label">{t("hudTime")}</span>
+        <strong className="hud-value">{formatElapsed(elapsedTimeMs)}</strong>
+      </div>
+    </section>
+  );
+};
